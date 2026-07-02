@@ -8,38 +8,40 @@
 #   mechanisms: grouped by category; a game may have multiple
 
 formats:
-  - name: PII (Competitive)
+  - name: IPII (Competitive)
     description: >
       Beat your opponent(s), and you alone revel in victory. Also used as the
       default for games with ambiguous or absent inter-player relationships.
-  - name: IPI (Teams/Partnerships)
+      Exception: if a team victory is recorded but the team is non-coordinative
+      (one player could control the entire team), it is still Competitive.
+  - name: PPII (Competitive Collaboration)
     description: >
-      Teams of players compete with each other for a shared victory. This also
-      includes Team/All vs 1, even though one player technically can win. The
-      existence of one team (that isn't all the players) is sufficient.
-  - name: IIP (Cooperative)
+      Compete against each other, but there's a realistic all-lose condition.
+  - name: PIIP-1 (Cooperative)
     description: >
       All players are on the same team and play against the board for a shared
       victory. Non-coordinative: one player could assume everybody's roles and
       play solo without any change in the game.
-  - name: IIP-C (Coordinative)
+  - name: PIIP-2 (Cooperative-Coordinative)
     description: >
       All players are on the same team and play against the board for a shared
       victory. Coordinative: one player could NOT assume everybody's roles and
       play solo.
-  - name: PPI (Shared Victory)
+  - name: IPPI-K (Semi-Cooperative)
     description: >
-      Competitive, but some players might get chances during the game to
-      formally form a team with other player(s) and win/lose together.
-  - name: IPI-H (Hidden Teams)
+      A team of players versus one player. The one player plays competitively;
+      the team plays cooperatively with no coordination between teammates.
+  - name: IIPI-K (Partnerships)
     description: >
-      Teams of players compete with each other for a shared victory, including
-      if there is a one-player team, but the teams are hidden and/or not
-      pre-determined.
-  - name: PPP (Self-Actualization)
+      Teams of players compete with each other for a shared victory. Teams are
+      coordinative — one player could not play for an entire team alone.
+  - name: IPPI-D (Alliances)
     description: >
-      Players work on their own goals, and whoever achieves theirs wins,
-      no matter how many.
+      Cosmic
+  - name: "**P*-H (Hidden Loyalties)"
+    description: >
+      Teams/Partnerships where each player knows only their own team, not
+      others'. Neutral characters with no loyalty are permitted.
 
 genres:
   entries:
@@ -58,6 +60,16 @@ genres:
       description: >
         Get your piece(s) to the other side. Opponent actively hinders
         progress by placing obstacles, capturing pieces, or removing paths.
+    - name: Contract Fulfillment
+      description: >
+        Players have secret objectives that they need to achieve to win the
+        game or score a lot of points
+    - name: Milestone Achievement
+      description: >
+        There are public objectives that players have to achieve to win the
+        game or score a lot of points. Fulfilling a public objective does
+        not preclude the other players from also achieving it (unlike
+        Objectives Race)
     - name: Area Enclosure
       description: >
         Surround off areas; you own or score VPs for all areas you enclose.
@@ -113,6 +125,18 @@ genres:
         Continually upgrade your personal mat/deck/play area to progressively
         ease VP generation. Often involves spending one or several resource
         types in myriad ways. Gain resources early, VPs late.
+    - name: Duel/Comparison
+      description: >
+        Card-fighting
+    - name: Melding
+      description: >
+        Collect sets of cards (same color, a run etc)
+    - name: Shedding
+      description: >
+        Get rid of your hand of cards first, across multiple hands
+    - name: Trick Scoring
+      description: >
+        Score captured tricks in a certain away across multiple hands
     - name: Payment Timing
       description: >
         Collecting and spending only 1 type of primary resource to gain VPs,
@@ -171,6 +195,9 @@ genres:
       description: >
         Find or recognize sets of cards/tiles that match given criteria
         before opponents do.
+    - name: Storytelling
+      description: >
+        No win/loss, just getting to experience an interactive story
     - name: Psychological
       description: >
         Appeal to the way other players think (literally or figuratively,
@@ -221,11 +248,39 @@ mechanisms:
         Activate/order/command several units consecutively each turn (fixed
         or variable number), each making one movement or movement+action,
         before your opponent takes their turn.
-    - name: Spatial Points
+    - name: Placement Points
       description: >
-        Allocate finite single-choice actions to pieces for movement or
-        placement, spanning from spreading them equally to spending all on
-        one piece.
+        Decide how to place a few pieces, spanning from spreading them equally 
+        to spending all on one piece. Placement costs can vary for different
+        spaces.
+    - name: Waypoint Movement
+      description: >
+        Activate the destination, and then any unactivated friendly piece 
+        within movement range can move to it
+    - name: Cards as Cost
+      description: >
+        Cards can either be played for its effect or discarded to pay the
+        cost to play other cards
+    - name: Cards as Health
+      description: >
+        Cards represent the player's health, and they lose if they lose all
+        their cards.
+    - name: Landlord
+      description: >
+        Own/Control certain spaces, and other players have to pay you to move
+        in and/or use its ability
+    - name: Call for Battle
+      description: >
+        At the start of a battle, players involved in a battle may ask the
+        other players to add strength to it
+    - name: Zero-Sum Resource
+      description: >
+        The amount of resources one player has to spend is the amount of 
+        resources another player spent
+    - name: Time Track
+      description: >
+        Taking actions costs time, and the player that is most behind in time
+        spent can keep taking actions until they are no longer last.
     - name: Forced Move
       description: >
         Manipulate pieces into alignments that force your opponent to make a
@@ -286,10 +341,6 @@ mechanisms:
       description: >
         A single player (role often rotated) decides outcomes; others try to
         sway them. The judge's decision is final.
-    - name: Variable Phase Selection
-      description: >
-        Players select which phase(s) or actions are active this round,
-        giving the active player meaningful control over the game's tempo.
     - name: Open Auction
       description: >
         Place open bids for items. Highest bidder wins. Signaling takes
@@ -347,18 +398,14 @@ mechanisms:
       description: >
         Recognize that two or more displayed tiles on the table share the
         same preset attributes.
-    - name: Deck Stacking
-      description: >
-        Gradually alter a set of outcomes so random events favor you more —
-        "stack the deck" — usually by seeding and/or weeding a shared deck.
     - name: Deck Seeding
       description: >
-        Add cards to a shared or opponent's deck to alter future random
-        outcomes, typically to introduce negative effects for opponents.
+        Contribute cards face-down into a deck, such that you benefit directly from 
+        event outcomes, or indirectly through your partial knowledge of the deck 
+        composition (which you use to prepare for the outcome).
     - name: Deck Management
       description: >
-        Build, thin, and manage a personal deck of cards as the primary
-        engine for generating actions and/or resources.
+        Significantly, publicly alter the composition of your draw deck during the game.
     - name: Advance Warning
       description: >
         Phases have random length, and players are warned in advance of
@@ -396,10 +443,6 @@ mechanisms:
       description: >
         Tiles are placed centrally for purchase; if not bought, their price
         falls or they are removed from the track.
-    - name: Secret Objectives
-      description: >
-        Each player has secret missions that would win the game or give a
-        large midgame/endgame bonus.
     - name: Variable Turn Order
       description: >
         Players can influence the order in which they take turns. Merely
@@ -414,10 +457,6 @@ mechanisms:
       description: >
         Get VPs now and pay back a larger amount later. Emphasis on tension
         and ambiguity about whether you can recoup your initial investment.
-    - name: Random Short-Term Objective
-      description: >
-        Players are assigned or draw short-term objectives at random during
-        the game, creating dynamic, unpredictable scoring opportunities.
     - name: Creative
       description: >
         Make up a good story or expression to sway others to your side.
@@ -446,10 +485,27 @@ mechanisms:
         Place wagers on outcomes; opponents can raise the stakes until
         players pass. The outcome is nearly pre-determined but only partially
         known.
+    - name: Lead-Follow
+      description: >
+        One player leads a card, and the other players have the option to
+        match the suit of the card for a more powerful action or to do a 
+        weaker action.
+    - name: Chit Pull Activation
+      description: >
+        Pull a chit from a cup to see which unit activates. Not all units
+        might get to active in a Turn.
     - name: Deal-Making Phase
       description: >
         A special phase set aside for trading goods and/or making deals.
         Proposed deals usually must involve the active player.
+    - name: Dropping
+      description: >
+        Drop pieces onto the board
+    - name: Variable Cost Impulse
+      description: >
+        Players have a certain number of action points to spend on actions,
+        they do one action on their turn, and the action can cost a varying
+        number of action points
     - name: Bribery
       description: >
         Players may pay resources or VPs to other players to influence their
@@ -462,3 +518,21 @@ mechanisms:
       description: >
         A player may challenge another's claim or action; the challenged
         player must prove their claim or face a penalty.
+    - name: Lane Battler
+      description: >
+        There are several arenas (usually 3) where players have to play cards to
+        in order to win contest/battles
+    - name: Supply
+      description: >
+        A friendly line has to be maintained to a supply resource, or there will
+        be punitive losses to the player e.g. losing all pieces, unable to move
+        etc
+    - name: Movement Points
+      description: >
+        Upon activating a unit, that unit has several movement points to spend
+        to complete its movement, and different spaces often have different
+        cost to move into/through.
+    - name: Emergent Alliances
+      description: >
+        Players may be allied on teams at certain points of the game and cannot
+        openly attack each other.
