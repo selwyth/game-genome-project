@@ -44,7 +44,7 @@ export async function getSimilarGames(gameId: number): Promise<SimilarGame[]> {
 }
 
 export async function getTagDetail(tagType: "genre" | "mechanism", tagName: string): Promise<TagDetail> {
-  const res = await fetch(`${BASE}/games/tags/${tagType}/${encodeURIComponent(tagName)}`);
+  const res = await fetch(`${BASE}/games/tags/${tagType}?name=${encodeURIComponent(tagName)}`);
   if (!res.ok) throw new Error(await res.text());
   return res.json();
 }

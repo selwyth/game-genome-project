@@ -69,8 +69,9 @@ def lookup(name: str, db: Session = Depends(get_db)):
 
 
 # Must be defined before /{game_id}/... routes to avoid "tags" being parsed as an int
-@router.get("/tags/{tag_type}/{tag_name:path}", response_model=TagDetailOut)
-def tag_detail(tag_type: str, tag_name: str, db: Session = Depends(get_db)):
+@router.get("/tags/{tag_type}", response_model=TagDetailOut)
+def tag_detail(tag_type: str, name: str, db: Session = Depends(get_db)):
+    tag_name = name
     if tag_type not in ("genre", "mechanism"):
         raise HTTPException(status_code=400, detail="tag_type must be 'genre' or 'mechanism'.")
 
