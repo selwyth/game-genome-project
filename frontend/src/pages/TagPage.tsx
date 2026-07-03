@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, useSearchParams, Link } from "react-router-dom";
 import { getTagDetail } from "../api";
 import type { TagDetail } from "../types";
 import VerifiedBadge from "../components/VerifiedBadge";
 
 export default function TagPage() {
-  const { tagType, "*": tagNameRaw } = useParams<{ tagType: string; "*": string }>();
-  const tagName = tagNameRaw;
+  const { tagType } = useParams<{ tagType: string }>();
+  const [searchParams] = useSearchParams();
+  const tagName = searchParams.get("name") ?? "";
   const [data, setData] = useState<TagDetail | null>(null);
   const [error, setError] = useState("");
 
@@ -14,7 +15,7 @@ export default function TagPage() {
     if (!tagType || !tagName) return;
     setData(null);
     setError("");
-    getTagDetail(tagType as "genre" | "mechanism", decodeURIComponent(tagName))
+    getTagDetail(tagType as "genre" | "mechanism", tagName)
       .then(setData)
       .catch((e) => setError(String(e)));
   }, [tagType, tagName]);
@@ -89,7 +90,7 @@ export default function TagPage() {
                           {others.slice(0, 3).map((t) => (
                             <Link
                               key={t}
-                              to={`/tag/${data.tag_type}/${encodeURIComponent(t)}`}
+                              to={`/tag/${data.tag_type}?name=${encodeURIComponent(t)}`}
                               className={`rounded border px-1.5 py-0.5 text-xs ${
                                 data.tag_type === "genre"
                                   ? "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100"

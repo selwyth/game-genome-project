@@ -18,7 +18,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/admin" element={<Admin />} />
-          <Route path="/tag/:tagType/*" element={<TagPage />} />
+          <Route path="/tag/:tagType" element={<TagPage />} />
         </Routes>
       </main>
     </div>

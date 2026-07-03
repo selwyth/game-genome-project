@@ -105,7 +105,7 @@ function TagList({
       {tags.map((t) => (
         <Link
           key={t}
-          to={`/tag/${tagType}/${encodeURIComponent(t)}`}
+          to={`/tag/${tagType}?name=${encodeURIComponent(t)}`}
           className={`rounded border px-2 py-0.5 text-xs font-medium transition-colors ${cls}`}
         >
           {t}
