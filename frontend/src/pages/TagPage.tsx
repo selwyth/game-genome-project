@@ -5,7 +5,8 @@ import type { TagDetail } from "../types";
 import VerifiedBadge from "../components/VerifiedBadge";
 
 export default function TagPage() {
-  const { tagType, tagName } = useParams<{ tagType: string; tagName: string }>();
+  const { tagType, "*": tagNameRaw } = useParams<{ tagType: string; "*": string }>();
+  const tagName = tagNameRaw;
   const [data, setData] = useState<TagDetail | null>(null);
   const [error, setError] = useState("");
 
