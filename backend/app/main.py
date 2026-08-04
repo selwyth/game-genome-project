@@ -4,10 +4,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from app.config import settings
-from app.database import Base, engine
+from app.database import Base, engine, ensure_schema
 from app.routes import games, admin
 
 Base.metadata.create_all(bind=engine)
+ensure_schema()
 
 app = FastAPI(title="GGP Board Game Classifier")
 

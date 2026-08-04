@@ -31,6 +31,23 @@ export async function classifyGame(name: string, bggId: number, rulebook: File, 
   return res.json();
 }
 
+export async function reclassifyGame(
+  gameId: number,
+  feedback: string,
+  uploadPassword?: string
+): Promise<Game> {
+  const res = await fetch(`${BASE}/games/${gameId}/reclassify`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ feedback, upload_password: uploadPassword ?? "" }),
+  });
+  if (!res.ok) {
+    const detail = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(detail.detail ?? res.statusText);
+  }
+  return res.json();
+}
+
 export async function getTaxonomy(): Promise<Taxonomy> {
   const res = await fetch(`${BASE}/games/taxonomy`);
   if (!res.ok) throw new Error(await res.text());

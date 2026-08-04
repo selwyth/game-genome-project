@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { lookupGame, classifyGame, searchGames } from "../api";
+import { lookupGame, classifyGame, searchGames, reclassifyGame } from "../api";
 import type { Game } from "../types";
 import GameCard from "../components/GameCard";
 
@@ -17,6 +17,9 @@ export default function Home() {
   const [state, setState] = useState<State>({ phase: "idle" });
   const [uploadPassword, setUploadPassword] = useState("");
   const [bggId, setBggId] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [reclassifying, setReclassifying] = useState(false);
+  const [feedbackError, setFeedbackError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -98,6 +101,23 @@ export default function Home() {
       setState({ phase: "done", game });
     } catch (err: unknown) {
       setState({ phase: "error", message: String(err) });
+    }
+  }
+
+  async function handleReclassify(e: React.FormEvent) {
+    e.preventDefault();
+    if (state.phase !== "done") return;
+    if (!feedback.trim()) return;
+    setReclassifying(true);
+    setFeedbackError("");
+    try {
+      const game = await reclassifyGame(state.game.id, feedback.trim(), uploadPassword || undefined);
+      setState({ phase: "done", game });
+      setFeedback("");
+    } catch (err: unknown) {
+      setFeedbackError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setReclassifying(false);
     }
   }
 
@@ -191,7 +211,48 @@ export default function Home() {
         </div>
       )}
 
-      {state.phase === "done" && <GameCard game={state.game} />}
+      {state.phase === "done" && (
+        <>
+          <GameCard game={state.game} />
+
+          {state.game.has_rulebook && (
+            <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-3">
+              <div>
+                <p className="text-sm font-semibold">Not quite right?</p>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Describe what to change and Claude will re-classify from the same rulebook.
+                </p>
+              </div>
+              <form onSubmit={handleReclassify} className="space-y-3">
+                <textarea
+                  value={feedback}
+                  onChange={(e) => setFeedback(e.target.value)}
+                  rows={3}
+                  placeholder="e.g. This is really a Set Collection game, not Area Control — the map is incidental. Also the auction only happens once per round."
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                {uploadPassword === "" && (
+                  <input
+                    type="password"
+                    placeholder="Upload password"
+                    value={uploadPassword}
+                    onChange={(e) => setUploadPassword(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                )}
+                {feedbackError && <p className="text-sm text-red-600">{feedbackError}</p>}
+                <button
+                  type="submit"
+                  disabled={reclassifying || !feedback.trim()}
+                  className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                >
+                  {reclassifying ? "Re-classifying…" : "Re-classify with feedback"}
+                </button>
+              </form>
+            </div>
+          )}
+        </>
+      )}
 
       {state.phase === "error" && (
         <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
