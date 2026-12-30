@@ -132,6 +132,17 @@ export async function adminUpdateGame(
   return res.json();
 }
 
+export async function adminDeleteGame(token: string, id: number): Promise<void> {
+  const res = await fetch(`${BASE}/admin/games/${id}`, {
+    method: "DELETE",
+    headers: adminHeaders(token),
+  });
+  if (!res.ok) {
+    const detail = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(detail.detail ?? res.statusText);
+  }
+}
+
 export async function adminVerifyGame(token: string, id: number): Promise<Game> {
   const res = await fetch(`${BASE}/admin/games/${id}/verify`, {
     method: "POST",

@@ -82,6 +82,13 @@ export default function Admin() {
     }
   }
 
+  function handleGameDeleted(id: number) {
+    setData((prev) =>
+      prev ? { ...prev, total: prev.total - 1, items: prev.items.filter((g) => g.id !== id) } : prev
+    );
+    setEditing(null);
+  }
+
   function handleGameSaved(updated: Game) {
     if (creating) {
       setData((prev) => prev ? { ...prev, total: prev.total + 1, items: [updated, ...prev.items] } : prev);
@@ -255,6 +262,7 @@ export default function Admin() {
           token={token}
           onClose={() => setEditing(null)}
           onSaved={handleGameSaved}
+          onDeleted={handleGameDeleted}
         />
       )}
 

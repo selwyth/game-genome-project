@@ -172,6 +172,16 @@ def update_game(game_id: int, body: GameUpdate, db: Session = Depends(get_db)):
     return game
 
 
+@router.delete("/games/{game_id}", status_code=204, dependencies=[Depends(require_admin)])
+def delete_game(game_id: int, db: Session = Depends(get_db)):
+    """Permanently delete a game (e.g. a duplicate). This cannot be undone."""
+    game = db.get(Game, game_id)
+    if not game:
+        raise HTTPException(status_code=404, detail="Game not found.")
+    db.delete(game)
+    db.commit()
+
+
 @router.post("/games/{game_id}/verify", response_model=GameAdminOut, dependencies=[Depends(require_admin)])
 def verify_game(game_id: int, db: Session = Depends(get_db)):
     game = db.get(Game, game_id)

@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import type { Game, Taxonomy } from "../types";
-import { adminCreateGame, adminUpdateGame, adminVerifyGame, adminUnverifyGame, getTaxonomy } from "../api";
+import { adminCreateGame, adminUpdateGame, adminVerifyGame, adminUnverifyGame, adminDeleteGame, getTaxonomy } from "../api";
 
 interface Props {
   game: Game | null;  // null = create mode
   token: string;
   onClose: () => void;
   onSaved: (g: Game) => void;
+  onDeleted?: (id: number) => void;
 }
 
-export default function EditGameModal({ game, token, onClose, onSaved }: Props) {
+export default function EditGameModal({ game, token, onClose, onSaved, onDeleted }: Props) {
   const [taxonomy, setTaxonomy] = useState<Taxonomy | null>(null);
   const [name, setName] = useState(game?.name ?? "");
   const [bggId, setBggId] = useState(game?.bgg_id?.toString() ?? "");
@@ -65,6 +66,20 @@ export default function EditGameModal({ game, token, onClose, onSaved }: Props) 
     } catch (e: unknown) {
       setError(String(e));
     } finally {
+      setSaving(false);
+    }
+  }
+
+  async function remove() {
+    if (!game) return;
+    if (!window.confirm(`Permanently delete "${game.name}"? This cannot be undone.`)) return;
+    setSaving(true);
+    setError("");
+    try {
+      await adminDeleteGame(token, game.id);
+      onDeleted?.(game.id);
+    } catch (e: unknown) {
+      setError(String(e));
       setSaving(false);
     }
   }
@@ -157,17 +172,28 @@ export default function EditGameModal({ game, token, onClose, onSaved }: Props) 
         {/* Footer */}
         <div className="flex items-center justify-between px-6 py-4 border-t bg-slate-50">
           {!isCreate && (
-            <button
-              onClick={toggleVerified}
-              disabled={saving}
-              className={`rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 ${
-                game.verified
-                  ? "bg-slate-200 text-slate-700 hover:bg-slate-300"
-                  : "bg-emerald-600 text-white hover:bg-emerald-700"
-              }`}
-            >
-              {game.verified ? "Mark as AI-generated" : "Mark as Human-verified"}
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={toggleVerified}
+                disabled={saving}
+                className={`rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 ${
+                  game.verified
+                    ? "bg-slate-200 text-slate-700 hover:bg-slate-300"
+                    : "bg-emerald-600 text-white hover:bg-emerald-700"
+                }`}
+              >
+                {game.verified ? "Mark as AI-generated" : "Mark as Human-verified"}
+              </button>
+              {onDeleted && (
+                <button
+                  onClick={remove}
+                  disabled={saving}
+                  className="rounded-lg px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
+                >
+                  Delete
+                </button>
+              )}
+            </div>
           )}
           {isCreate && <div />}
           <div className="flex gap-2">
