@@ -15,3 +15,6 @@ frontend/dist/
 # Misc
 .DS_Store
 *.pyc
+
+# Eval rulebooks (copyrighted; never commit)
+eval/rulebooks/

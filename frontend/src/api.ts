@@ -92,6 +92,16 @@ export async function adminListGames(
   return res.json();
 }
 
+/** Download every game as CSV (same columns as scripts/import_csv.py reads). */
+export async function adminExportCsv(token: string): Promise<Blob> {
+  const res = await fetch(`${BASE}/admin/export`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (res.status === 401) throw new Error("unauthorized");
+  if (!res.ok) throw new Error(await res.text());
+  return res.blob();
+}
+
 export async function adminCreateGame(
   token: string,
   data: { name: string; bgg_id: number; game_format?: string | null; genres?: string[]; mechanisms?: string[] }

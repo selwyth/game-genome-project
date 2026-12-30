@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { adminListGames } from "../api";
+import { adminListGames, adminExportCsv } from "../api";
 import type { Game, PaginatedGames } from "../types";
 import VerifiedBadge from "../components/VerifiedBadge";
 import EditGameModal from "../components/EditGameModal";
@@ -19,6 +19,8 @@ export default function Admin() {
   const [error, setError] = useState("");
   const [editing, setEditing] = useState<Game | null>(null);
   const [creating, setCreating] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState("");
 
   const PAGE_SIZE = 50;
 
@@ -58,6 +60,26 @@ export default function Admin() {
     sessionStorage.setItem(TOKEN_KEY, t);
     setToken(t);
     load(t);
+  }
+
+  async function handleExport() {
+    setExporting(true);
+    setExportError("");
+    try {
+      const blob = await adminExportCsv(token);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `gamelist_export_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (e: unknown) {
+      setExportError(String(e).includes("unauthorized") ? "Export failed: invalid token." : `Export failed: ${e}`);
+    } finally {
+      setExporting(false);
+    }
   }
 
   function handleGameSaved(updated: Game) {
@@ -110,6 +132,14 @@ export default function Admin() {
             + Add Game
           </button>
           <button
+            onClick={handleExport}
+            disabled={exporting}
+            title="Download all games (ignores the current filter and search)"
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            {exporting ? "Exporting…" : "Export CSV"}
+          </button>
+          <button
             onClick={() => { sessionStorage.removeItem(TOKEN_KEY); setAuthed(false); setToken(""); }}
             className="text-sm text-slate-500 hover:text-slate-800"
           >
@@ -117,6 +147,8 @@ export default function Admin() {
           </button>
         </div>
       </div>
+
+      {exportError && <p className="text-sm text-red-600">{exportError}</p>}
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3 items-center">
