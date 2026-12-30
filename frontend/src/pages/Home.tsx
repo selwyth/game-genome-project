@@ -16,6 +16,8 @@ export default function Home() {
   const [query, setQuery] = useState(searchParams.get("game") ?? "");
   const [state, setState] = useState<State>({ phase: "idle" });
   const [uploadPassword, setUploadPassword] = useState("");
+  // Set when this browser tab has signed in on the Admin page (see Admin.tsx).
+  const adminToken = sessionStorage.getItem("ggp_admin_token") ?? "";
   const [bggId, setBggId] = useState("");
   const [feedback, setFeedback] = useState("");
   const [reclassifying, setReclassifying] = useState(false);
@@ -111,7 +113,12 @@ export default function Home() {
     setReclassifying(true);
     setFeedbackError("");
     try {
-      const game = await reclassifyGame(state.game.id, feedback.trim(), uploadPassword || undefined);
+      const game = await reclassifyGame(
+        state.game.id,
+        feedback.trim(),
+        uploadPassword || undefined,
+        adminToken || undefined
+      );
       setState({ phase: "done", game });
       setFeedback("");
     } catch (err: unknown) {
@@ -231,7 +238,7 @@ export default function Home() {
                   placeholder="e.g. This is really a Set Collection game, not Area Control — the map is incidental. Also the auction only happens once per round."
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
-                {uploadPassword === "" && (
+                {!adminToken && (
                   <input
                     type="password"
                     placeholder="Upload password"

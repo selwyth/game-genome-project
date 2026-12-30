@@ -1,7 +1,9 @@
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+import secrets
+from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, UploadFile
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from app.database import get_db
+from app.routes.admin import is_admin
 from app.models import Game
 from app.services.classifier import classify
 from app.services.pdf_extractor import extract_text
@@ -183,11 +185,25 @@ class ReclassifyIn(BaseModel):
 
 
 @router.post("/{game_id}/reclassify", response_model=GameOut)
-def reclassify_game(game_id: int, body: ReclassifyIn, db: Session = Depends(get_db)):
-    """Re-run classification on a game's stored rulebook text, guided by written feedback."""
+def reclassify_game(
+    game_id: int,
+    body: ReclassifyIn,
+    authorization: str | None = Header(default=None),
+    db: Session = Depends(get_db),
+):
+    """Re-run classification on a game's stored rulebook text, guided by written feedback.
+
+    Allowed with the admin token, or with the upload password when one is configured.
+    With no upload password set, only an admin may reclassify. Only an admin may
+    reclassify a human-verified game, since doing so discards the verification.
+    """
     from app.config import settings as s
-    if s.upload_password and body.upload_password != s.upload_password:
-        raise HTTPException(status_code=401, detail="Incorrect upload password.")
+    admin = is_admin(authorization)
+    if not admin:
+        if not s.upload_password:
+            raise HTTPException(status_code=401, detail="Re-classification requires the admin token.")
+        if not secrets.compare_digest(body.upload_password, s.upload_password):
+            raise HTTPException(status_code=401, detail="Incorrect upload password.")
 
     if not body.feedback.strip():
         raise HTTPException(status_code=400, detail="Feedback is required.")
@@ -195,6 +211,11 @@ def reclassify_game(game_id: int, body: ReclassifyIn, db: Session = Depends(get_
     game = db.get(Game, game_id)
     if not game:
         raise HTTPException(status_code=404, detail="Game not found.")
+    if game.verified and not admin:
+        raise HTTPException(
+            status_code=403,
+            detail="This game is human-verified. Only an admin can re-classify it.",
+        )
     if not game.rulebook_text:
         raise HTTPException(
             status_code=422,

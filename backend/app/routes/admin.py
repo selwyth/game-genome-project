@@ -1,5 +1,6 @@
 import csv
 import io
+import secrets
 from datetime import datetime
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from fastapi.responses import StreamingResponse
@@ -12,8 +13,15 @@ from app.models import Game
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
 
+def is_admin(authorization: str | None) -> bool:
+    """Whether an Authorization header carries the admin bearer token."""
+    if not authorization or not authorization.startswith("Bearer "):
+        return False
+    return secrets.compare_digest(authorization[7:], settings.admin_token)
+
+
 def require_admin(authorization: str = Header(...)):
-    if not authorization.startswith("Bearer ") or authorization[7:] != settings.admin_token:
+    if not is_admin(authorization):
         raise HTTPException(status_code=401, detail="Invalid admin token.")
 
 
@@ -76,7 +84,7 @@ def export_csv(db: Session = Depends(get_db)):
         writer.writerow({
             "Game_ID": g.bgg_id or "",
             "Name": g.name,
-            "GameFormat": FORMAT_REVERSE.get(g.game_format or "", g.game_format or ""),
+            "GameFormat": g.game_format or "",
             "Genre1": genres[0] if len(genres) > 0 else "",
             "Genre2": genres[1] if len(genres) > 1 else "",
             "Genre3": genres[2] if len(genres) > 2 else "",

@@ -34,11 +34,14 @@ export async function classifyGame(name: string, bggId: number, rulebook: File, 
 export async function reclassifyGame(
   gameId: number,
   feedback: string,
-  uploadPassword?: string
+  uploadPassword?: string,
+  adminToken?: string
 ): Promise<Game> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (adminToken) headers.Authorization = `Bearer ${adminToken}`;
   const res = await fetch(`${BASE}/games/${gameId}/reclassify`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify({ feedback, upload_password: uploadPassword ?? "" }),
   });
   if (!res.ok) {
