@@ -229,7 +229,7 @@ function CheckboxGroup({
     <div>
       <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">{label}</p>
       <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-        {options.map((opt) => (
+        {[...options].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" })).map((opt) => (
           <label key={opt} className="flex items-center gap-2 text-sm cursor-pointer">
             <input
               type="checkbox"
