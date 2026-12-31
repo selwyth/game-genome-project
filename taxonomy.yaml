@@ -268,7 +268,7 @@ mechanisms:
       description: >
         Own/Control certain spaces, and other players have to pay you to move
         in and/or use its ability
-    - name: Call for Battle
+    - name: Call for Support
       description: >
         At the start of a battle, players involved in a battle may ask the
         other players to add strength to it
