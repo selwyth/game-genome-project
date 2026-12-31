@@ -2,13 +2,14 @@ import csv
 import io
 import secrets
 from datetime import datetime
-from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from fastapi import APIRouter, Depends, File, Header, HTTPException, Query, UploadFile
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from app.config import settings
 from app.database import get_db
 from app.models import Game
+from app.taxonomy import format_names, genre_names, mechanism_names
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -66,17 +67,22 @@ class PaginatedGames(BaseModel):
     items: list[GameAdminOut]
 
 
+# Columns shared by CSV export and import.
+CSV_COLUMNS = [
+    "Game_ID", "Name", "GameFormat",
+    "Genre1", "Genre2", "Genre3", "Genre4", "Genre5",
+    "Mech1", "Mech2", "Mech3", "Mech4", "Mech5",
+    "Verified", "AI_Rationale",
+]
+GENRE_COLUMNS = [f"Genre{i}" for i in range(1, 6)]
+MECH_COLUMNS = [f"Mech{i}" for i in range(1, 6)]
+
+
 @router.get("/export", dependencies=[Depends(require_admin)])
 def export_csv(db: Session = Depends(get_db)):
     games = db.query(Game).order_by(Game.name).all()
-    columns = [
-        "Game_ID", "Name", "GameFormat",
-        "Genre1", "Genre2", "Genre3", "Genre4", "Genre5",
-        "Mech1", "Mech2", "Mech3", "Mech4", "Mech5",
-        "Verified", "AI_Rationale",
-    ]
     buf = io.StringIO()
-    writer = csv.DictWriter(buf, fieldnames=columns)
+    writer = csv.DictWriter(buf, fieldnames=CSV_COLUMNS)
     writer.writeheader()
     for g in games:
         genres = g.genres or []
@@ -104,6 +110,147 @@ def export_csv(db: Session = Depends(get_db)):
         media_type="text/csv",
         headers={"Content-Disposition": "attachment; filename=gamelist_export.csv"},
     )
+
+
+class ImportRowIssue(BaseModel):
+    row: int  # line number in the CSV file (header is line 1)
+    game_id: str
+    name: str
+    reason: str
+
+
+class ImportResult(BaseModel):
+    dry_run: bool
+    created: int
+    updated: int
+    unchanged: int
+    skipped: list[ImportRowIssue]
+
+
+def _canonical(value: str, valid: list[str]) -> str | None:
+    """Return the taxonomy spelling of value (case-insensitive), or None if unknown."""
+    lookup = {v.lower(): v for v in valid}
+    return lookup.get(value.strip().lower())
+
+
+@router.post("/import", response_model=ImportResult, dependencies=[Depends(require_admin)])
+async def import_csv(
+    file: UploadFile = File(...),
+    dry_run: bool = Query(False, description="Validate and count changes without saving."),
+    db: Session = Depends(get_db),
+):
+    """Upsert games from a CSV with the export's columns, matching on Game_ID (the BGG ID).
+
+    Every row is the full record for its game: blank cells clear the field. Rows with no
+    Game_ID, an unknown format/genre/mechanism, a repeated Game_ID, or a Game_ID shared by
+    several existing games are skipped and reported; all other rows are saved.
+    """
+    raw = await file.read()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise HTTPException(status_code=400, detail="CSV must be UTF-8 encoded.")
+    reader = csv.DictReader(io.StringIO(text))
+    missing = [c for c in CSV_COLUMNS if c not in (reader.fieldnames or [])]
+    if missing:
+        raise HTTPException(status_code=400, detail=f"CSV is missing columns: {', '.join(missing)}.")
+
+    formats, genres_valid, mechs_valid = format_names(), genre_names(), mechanism_names()
+    by_bgg: dict[int, list[Game]] = {}
+    for g in db.query(Game).filter(Game.bgg_id.isnot(None)).all():
+        by_bgg.setdefault(g.bgg_id, []).append(g)
+
+    created = updated = unchanged = 0
+    skipped: list[ImportRowIssue] = []
+    seen: set[int] = set()
+    now = datetime.utcnow()
+
+    for line, row in enumerate(reader, start=2):
+        gid_raw = (row.get("Game_ID") or "").strip()
+        name = (row.get("Name") or "").strip()
+
+        def skip(reason: str):
+            skipped.append(ImportRowIssue(row=line, game_id=gid_raw, name=name, reason=reason))
+
+        if not any((v or "").strip() for v in row.values()):
+            continue  # blank line
+        if not gid_raw.isdigit():
+            skip("Game_ID is missing or not a number.")
+            continue
+        gid = int(gid_raw)
+        if gid in seen:
+            skip("Game_ID appears more than once in this file; only the first row was used.")
+            continue
+        seen.add(gid)
+        if not name:
+            skip("Name is blank.")
+            continue
+
+        problems = []
+        fmt_raw = (row.get("GameFormat") or "").strip()
+        fmt = _canonical(fmt_raw, formats) if fmt_raw else None
+        if fmt_raw and fmt is None:
+            problems.append(f"unknown GameFormat '{fmt_raw}'")
+        tag_lists = []
+        for cols, valid, label in ((GENRE_COLUMNS, genres_valid, "genre"), (MECH_COLUMNS, mechs_valid, "mechanism")):
+            tags = []
+            for c in cols:
+                v = (row.get(c) or "").strip()
+                if not v:
+                    continue
+                canon = _canonical(v, valid)
+                if canon is None:
+                    problems.append(f"unknown {label} '{v}'")
+                elif canon not in tags:
+                    tags.append(canon)
+            tag_lists.append(tags or None)
+        verified_raw = (row.get("Verified") or "").strip().upper()
+        if verified_raw not in ("TRUE", "FALSE", ""):
+            problems.append(f"Verified must be TRUE or FALSE, not '{row.get('Verified')}'")
+        if problems:
+            msg = "; ".join(problems)
+            skip(msg[0].upper() + msg[1:] + ".")
+            continue
+
+        genres, mechs = tag_lists
+        verified = verified_raw == "TRUE"
+        rationale = (row.get("AI_Rationale") or "").strip() or None
+
+        matches = by_bgg.get(gid, [])
+        if len(matches) > 1:
+            skip(f"{len(matches)} games in the database share this Game_ID; fix the duplicates first.")
+            continue
+
+        if not matches:
+            game = Game(
+                name=name, bgg_id=gid, game_format=fmt, genres=genres, mechanisms=mechs,
+                ai_rationale=rationale, verified=verified,
+                verified_by="import" if verified else None, verified_at=now if verified else None,
+            )
+            db.add(game)
+            by_bgg[gid] = [game]
+            created += 1
+            continue
+
+        game = matches[0]
+        before = (game.name, game.game_format, game.genres, game.mechanisms, game.ai_rationale, game.verified)
+        after = (name, fmt, genres, mechs, rationale, verified)
+        if before == after:
+            unchanged += 1
+            continue
+        game.name, game.game_format, game.genres, game.mechanisms, game.ai_rationale = name, fmt, genres, mechs, rationale
+        if verified != game.verified:
+            game.verified = verified
+            game.verified_by = "import" if verified else None
+            game.verified_at = now if verified else None
+        game.updated_at = now
+        updated += 1
+
+    if dry_run:
+        db.rollback()
+    else:
+        db.commit()
+    return ImportResult(dry_run=dry_run, created=created, updated=updated, unchanged=unchanged, skipped=skipped)
 
 
 @router.post("/games", response_model=GameAdminOut, dependencies=[Depends(require_admin)])

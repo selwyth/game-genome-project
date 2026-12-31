@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
-import { adminListGames, adminExportCsv } from "../api";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { adminListGames, adminExportCsv, adminImportCsv } from "../api";
+import type { ImportResult } from "../api";
 import type { Game, PaginatedGames } from "../types";
 import VerifiedBadge from "../components/VerifiedBadge";
 import EditGameModal from "../components/EditGameModal";
@@ -21,6 +22,12 @@ export default function Admin() {
   const [creating, setCreating] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState("");
+  const importInput = useRef<HTMLInputElement>(null);
+  const [importFile, setImportFile] = useState<File | null>(null);
+  const [importing, setImporting] = useState(false);
+  const [importPreview, setImportPreview] = useState<ImportResult | null>(null);
+  const [importDone, setImportDone] = useState<ImportResult | null>(null);
+  const [importError, setImportError] = useState("");
 
   const PAGE_SIZE = 50;
 
@@ -80,6 +87,45 @@ export default function Admin() {
     } finally {
       setExporting(false);
     }
+  }
+
+  // Step 1: a file was picked; dry-run it so the admin sees what will change.
+  async function handleImportFile(file: File | undefined) {
+    if (importInput.current) importInput.current.value = ""; // allow re-picking the same file
+    if (!file) return;
+    setImportError("");
+    setImportDone(null);
+    setImporting(true);
+    try {
+      setImportPreview(await adminImportCsv(token, file, true));
+      setImportFile(file);
+    } catch (e: unknown) {
+      setImportError(String(e).includes("unauthorized") ? "Import failed: invalid token." : `Import failed: ${e instanceof Error ? e.message : e}`);
+    } finally {
+      setImporting(false);
+    }
+  }
+
+  // Step 2: the admin confirmed the preview; save for real and refresh the list.
+  async function confirmImport() {
+    if (!importFile) return;
+    setImporting(true);
+    setImportError("");
+    try {
+      setImportDone(await adminImportCsv(token, importFile, false));
+      setImportPreview(null);
+      setImportFile(null);
+      load(token);
+    } catch (e: unknown) {
+      setImportError(`Import failed: ${e instanceof Error ? e.message : e}`);
+    } finally {
+      setImporting(false);
+    }
+  }
+
+  function cancelImport() {
+    setImportPreview(null);
+    setImportFile(null);
   }
 
   function handleGameDeleted(id: number) {
@@ -147,6 +193,21 @@ export default function Admin() {
             {exporting ? "Exporting…" : "Export CSV"}
           </button>
           <button
+            onClick={() => importInput.current?.click()}
+            disabled={importing}
+            title="Add or update games from a CSV in the Export format, matched on Game_ID"
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            {importing ? "Importing…" : "Import CSV"}
+          </button>
+          <input
+            ref={importInput}
+            type="file"
+            accept=".csv,text/csv"
+            className="hidden"
+            onChange={(e) => handleImportFile(e.target.files?.[0])}
+          />
+          <button
             onClick={() => { sessionStorage.removeItem(TOKEN_KEY); setAuthed(false); setToken(""); }}
             className="text-sm text-slate-500 hover:text-slate-800"
           >
@@ -156,6 +217,39 @@ export default function Admin() {
       </div>
 
       {exportError && <p className="text-sm text-red-600">{exportError}</p>}
+      {importError && <p className="text-sm text-red-600">{importError}</p>}
+
+      {importPreview && (
+        <ImportSummary
+          result={importPreview}
+          title={`Preview of ${importFile?.name ?? "import"} — nothing has been saved yet`}
+        >
+          <div className="flex gap-2 pt-1">
+            <button
+              onClick={confirmImport}
+              disabled={importing || importPreview.created + importPreview.updated === 0}
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+            >
+              {importing ? "Saving…" : `Apply ${importPreview.created + importPreview.updated} changes`}
+            </button>
+            <button
+              onClick={cancelImport}
+              disabled={importing}
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Cancel
+            </button>
+          </div>
+        </ImportSummary>
+      )}
+
+      {importDone && (
+        <ImportSummary result={importDone} title="Import complete">
+          <button onClick={() => setImportDone(null)} className="text-sm text-slate-500 hover:text-slate-800">
+            Dismiss
+          </button>
+        </ImportSummary>
+      )}
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3 items-center">
@@ -275,6 +369,29 @@ export default function Admin() {
           onSaved={handleGameSaved}
         />
       )}
+    </div>
+  );
+}
+
+function ImportSummary({ result, title, children }: { result: ImportResult; title: string; children?: React.ReactNode }) {
+  const verb = result.dry_run ? "will be" : "were";
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2 text-sm">
+      <p className="font-semibold">{title}</p>
+      <p className="text-slate-600">
+        {result.created} new games {verb} added, {result.updated} {verb} updated, {result.unchanged} unchanged
+        {result.skipped.length > 0 && <>, <span className="text-amber-700">{result.skipped.length} rows skipped</span></>}.
+      </p>
+      {result.skipped.length > 0 && (
+        <ul className="max-h-48 overflow-y-auto rounded border border-amber-200 bg-amber-50 p-2 text-xs text-amber-900 space-y-1">
+          {result.skipped.map((s) => (
+            <li key={s.row}>
+              Line {s.row} — {s.name || "(no name)"}{s.game_id && ` (Game_ID ${s.game_id})`}: {s.reason}
+            </li>
+          ))}
+        </ul>
+      )}
+      {children}
     </div>
   );
 }

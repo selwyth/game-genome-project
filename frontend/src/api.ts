@@ -102,6 +102,31 @@ export async function adminExportCsv(token: string): Promise<Blob> {
   return res.blob();
 }
 
+export interface ImportResult {
+  dry_run: boolean;
+  created: number;
+  updated: number;
+  unchanged: number;
+  skipped: { row: number; game_id: string; name: string; reason: string }[];
+}
+
+/** Upsert games from a CSV in the export's format, matched on Game_ID. dryRun only previews. */
+export async function adminImportCsv(token: string, file: File, dryRun: boolean): Promise<ImportResult> {
+  const body = new FormData();
+  body.append("file", file);
+  const res = await fetch(`${BASE}/admin/import?dry_run=${dryRun}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body,
+  });
+  if (res.status === 401) throw new Error("unauthorized");
+  if (!res.ok) {
+    const detail = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(detail.detail ?? res.statusText);
+  }
+  return res.json();
+}
+
 export async function adminCreateGame(
   token: string,
   data: { name: string; bgg_id: number; game_format?: string | null; genres?: string[]; mechanisms?: string[] }
