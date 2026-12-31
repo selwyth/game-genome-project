@@ -7,7 +7,6 @@ export interface Game {
   mechanisms: string[] | null;
   ai_rationale: string | null;
   verified: boolean;
-  has_rulebook?: boolean;
   verified_by?: string | null;
   verified_at?: string | null;
   created_at?: string;

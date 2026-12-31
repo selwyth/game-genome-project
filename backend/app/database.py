@@ -24,7 +24,6 @@ def get_db():
 # Columns added after the initial release. create_all() only creates missing
 # tables, never missing columns, and there is no migration tool in this project.
 _ADDED_COLUMNS = {
-    "games": {"rulebook_text": "TEXT"},
 }
 
 

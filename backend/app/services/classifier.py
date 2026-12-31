@@ -91,38 +91,13 @@ the general rules how a turn or round is structured.
 """
 
 
-def classify(
-    game_name: str,
-    rulebook_text: str,
-    feedback: str | None = None,
-    previous: dict | None = None,
-) -> dict:
-    """Call Claude to classify a game. Returns dict with game_format, genres, mechanisms, rationale.
-
-    Pass `feedback` plus the `previous` classification to revise an earlier attempt.
-    """
+def classify(game_name: str, rulebook_text: str) -> dict:
+    """Call Claude to classify a game. Returns dict with game_format, genres, mechanisms, rationale."""
     system = _SYSTEM.format(taxonomy=taxonomy_prompt_block())
     parts = [
         f"Game name: {game_name}",
         f"Rulebook excerpt:\n{rulebook_text}",
     ]
-
-    if feedback:
-        if previous:
-            parts.append(
-                "A previous classification of this game produced:\n"
-                f"  Format: {previous.get('game_format') or '—'}\n"
-                f"  Genres: {', '.join(previous.get('genres') or []) or '—'}\n"
-                f"  Mechanisms: {', '.join(previous.get('mechanisms') or []) or '—'}\n"
-                f"  Rationale: {previous.get('rationale') or '—'}"
-            )
-        parts.append(
-            f"A human reviewer gave this feedback on that classification:\n{feedback}\n\n"
-            "Revise the classification to address the feedback. The feedback takes precedence "
-            "over the previous choices, but stay strictly within the taxonomy and keep the "
-            "limit of 3 genres and 5 mechanisms. In your rationale, briefly note what you "
-            "changed in response to the feedback and why."
-        )
 
     parts.append("Classify this game using the classify_game tool.")
     user_msg = "\n\n".join(parts)

@@ -1,9 +1,7 @@
-import secrets
-from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.routes.admin import is_admin
 from app.models import Game
 from app.services.classifier import classify
 from app.services.pdf_extractor import extract_text
@@ -21,7 +19,6 @@ class GameOut(BaseModel):
     mechanisms: list[str] | None
     ai_rationale: str | None
     verified: bool
-    has_rulebook: bool = False
 
     class Config:
         from_attributes = True
@@ -170,78 +167,9 @@ async def classify_game(
         genres=result.get("genres"),
         mechanisms=result.get("mechanisms"),
         ai_rationale=result.get("rationale"),
-        rulebook_text=rulebook_text,
         verified=False,
     )
     db.add(game)
-    db.commit()
-    db.refresh(game)
-    return game
-
-
-class ReclassifyIn(BaseModel):
-    feedback: str
-    upload_password: str = ""
-
-
-@router.post("/{game_id}/reclassify", response_model=GameOut)
-def reclassify_game(
-    game_id: int,
-    body: ReclassifyIn,
-    authorization: str | None = Header(default=None),
-    db: Session = Depends(get_db),
-):
-    """Re-run classification on a game's stored rulebook text, guided by written feedback.
-
-    Allowed with the admin token, or with the upload password when one is configured.
-    With no upload password set, only an admin may reclassify. Only an admin may
-    reclassify a human-verified game, since doing so discards the verification.
-    """
-    from app.config import settings as s
-    admin = is_admin(authorization)
-    if not admin:
-        if not s.upload_password:
-            raise HTTPException(status_code=401, detail="Re-classification requires the admin token.")
-        if not secrets.compare_digest(body.upload_password, s.upload_password):
-            raise HTTPException(status_code=401, detail="Incorrect upload password.")
-
-    if not body.feedback.strip():
-        raise HTTPException(status_code=400, detail="Feedback is required.")
-
-    game = db.get(Game, game_id)
-    if not game:
-        raise HTTPException(status_code=404, detail="Game not found.")
-    if game.verified and not admin:
-        raise HTTPException(
-            status_code=403,
-            detail="This game is human-verified. Only an admin can re-classify it.",
-        )
-    if not game.rulebook_text:
-        raise HTTPException(
-            status_code=422,
-            detail="No stored rulebook for this game. Upload its rulebook PDF to classify it first.",
-        )
-
-    result = classify(
-        game.name,
-        game.rulebook_text,
-        feedback=body.feedback.strip(),
-        previous={
-            "game_format": game.game_format,
-            "genres": game.genres,
-            "mechanisms": game.mechanisms,
-            "rationale": game.ai_rationale,
-        },
-    )
-
-    game.game_format = result.get("game_format")
-    game.genres = result.get("genres")
-    game.mechanisms = result.get("mechanisms")
-    game.ai_rationale = result.get("rationale")
-    # The result is freshly AI-generated, so it needs review again.
-    game.verified = False
-    game.verified_by = None
-    game.verified_at = None
     db.commit()
     db.refresh(game)
     return game

@@ -31,26 +31,6 @@ export async function classifyGame(name: string, bggId: number, rulebook: File, 
   return res.json();
 }
 
-export async function reclassifyGame(
-  gameId: number,
-  feedback: string,
-  uploadPassword?: string,
-  adminToken?: string
-): Promise<Game> {
-  const headers: Record<string, string> = { "Content-Type": "application/json" };
-  if (adminToken) headers.Authorization = `Bearer ${adminToken}`;
-  const res = await fetch(`${BASE}/games/${gameId}/reclassify`, {
-    method: "POST",
-    headers,
-    body: JSON.stringify({ feedback, upload_password: uploadPassword ?? "" }),
-  });
-  if (!res.ok) {
-    const detail = await res.json().catch(() => ({ detail: res.statusText }));
-    throw new Error(detail.detail ?? res.statusText);
-  }
-  return res.json();
-}
-
 export async function getTaxonomy(): Promise<Taxonomy> {
   const res = await fetch(`${BASE}/games/taxonomy`);
   if (!res.ok) throw new Error(await res.text());
