@@ -18,3 +18,9 @@ frontend/dist/
 
 # Eval rulebooks (copyrighted; never commit)
 eval/rulebooks/
+
+# Eval run outputs (traces contain full rulebook text; rebuild with backend/scripts)
+.claude/hillclimb/
+
+# Game list exports (user data)
+gamelist_export*.csv

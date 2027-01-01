@@ -10,7 +10,7 @@ WORKDIR /app
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./backend/
-COPY taxonomy.yaml ./
+COPY taxonomy.yaml tag_examples.yaml ./
 COPY --from=frontend-build /app/frontend/dist ./frontend/dist
 WORKDIR /app/backend
 CMD python3 -m uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}

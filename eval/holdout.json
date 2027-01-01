@@ -1,0 +1,256 @@
+{
+ "note": "Verified games held back from the classifier's example list; used only for evaluation.",
+ "seed": 20261231,
+ "games": [
+  {
+   "game_id": "3955",
+   "name": "Bang!",
+   "source": "eval case c01"
+  },
+  {
+   "game_id": "150376",
+   "name": "Dead of Winter: A Crossroads Game",
+   "source": "eval case c02"
+  },
+  {
+   "game_id": "42776",
+   "name": "Gears of War: The Board Game",
+   "source": "eval case c03"
+  },
+  {
+   "game_id": "40849",
+   "name": "Pandemic: On the Brink",
+   "source": "eval case c04"
+  },
+  {
+   "game_id": "98778",
+   "name": "Hanabi",
+   "source": "eval case c05"
+  },
+  {
+   "game_id": "215",
+   "name": "Tichu",
+   "source": "eval case c06"
+  },
+  {
+   "game_id": "14188",
+   "name": "Bughouse Chess",
+   "source": "eval case c07"
+  },
+  {
+   "game_id": "2582",
+   "name": "Catch Phrase",
+   "source": "eval case c08"
+  },
+  {
+   "game_id": "39463",
+   "name": "Cosmic Encounter",
+   "source": "eval case c09"
+  },
+  {
+   "game_id": "28720",
+   "name": "Brass: Lancashire",
+   "source": "eval case c10"
+  },
+  {
+   "game_id": "41",
+   "name": "Can't Stop",
+   "source": "eval case c11"
+  },
+  {
+   "game_id": "5737",
+   "name": "Domaine",
+   "source": "eval case c12"
+  },
+  {
+   "game_id": "172",
+   "name": "For Sale",
+   "source": "eval case c13"
+  },
+  {
+   "game_id": "19857",
+   "name": "Glory to Rome",
+   "source": "eval case c14"
+  },
+  {
+   "game_id": "321608",
+   "name": "Hegemony: Lead Your Class to Victory",
+   "source": "eval case c15"
+  },
+  {
+   "game_id": "242722",
+   "name": "Here I Stand (500th Anniversary Edition)",
+   "source": "eval case c16"
+  },
+  {
+   "game_id": "54138",
+   "name": "Imperial 2030",
+   "source": "eval case c17"
+  },
+  {
+   "game_id": "70323",
+   "name": "King of Tokyo",
+   "source": "eval case c18"
+  },
+  {
+   "game_id": "379706",
+   "name": "Quartermaster General: East Front",
+   "source": "eval case c19"
+  },
+  {
+   "game_id": "426868",
+   "name": "Quartermaster General: South Front",
+   "source": "eval case c20"
+  },
+  {
+   "game_id": "9215",
+   "name": "Revolution: The Dutch Revolt 1568-1648",
+   "source": "eval case c21"
+  },
+  {
+   "game_id": "40692",
+   "name": "Small World",
+   "source": "eval case c22"
+  },
+  {
+   "game_id": "22827",
+   "name": "StarCraft: The Board Game",
+   "source": "eval case c23"
+  },
+  {
+   "game_id": "187645",
+   "name": "Star Wars: Rebellion",
+   "source": "eval case c24"
+  },
+  {
+   "game_id": "503",
+   "name": "Through the Desert",
+   "source": "eval case c25"
+  },
+  {
+   "game_id": "41066",
+   "name": "Virgin Queen",
+   "source": "eval case c26"
+  },
+  {
+   "game_id": "311900",
+   "name": "Votes for Women",
+   "source": "eval case c27"
+  },
+  {
+   "game_id": "265537",
+   "name": "Weimar: The Fight for Democracy",
+   "source": "eval case c28"
+  },
+  {
+   "game_id": "403150",
+   "name": "World Order",
+   "source": "eval case c29"
+  },
+  {
+   "game_id": "164153",
+   "name": "Star Wars: Imperial Assault",
+   "source": "random"
+  },
+  {
+   "game_id": "1376",
+   "name": "Don",
+   "source": "random"
+  },
+  {
+   "game_id": "1041",
+   "name": "San Marco",
+   "source": "random"
+  },
+  {
+   "game_id": "2453",
+   "name": "Blokus",
+   "source": "random"
+  },
+  {
+   "game_id": "25613",
+   "name": "Through the Ages: A Story of Civilization",
+   "source": "random"
+  },
+  {
+   "game_id": "129622",
+   "name": "Love Letter",
+   "source": "random"
+  },
+  {
+   "game_id": "18824",
+   "name": "WWE Raw Deal",
+   "source": "random"
+  },
+  {
+   "game_id": "70919",
+   "name": "Takenoko",
+   "source": "random"
+  },
+  {
+   "game_id": "97786",
+   "name": "Small World Underground",
+   "source": "random"
+  },
+  {
+   "game_id": "161757",
+   "name": "New Salem",
+   "source": "random"
+  },
+  {
+   "game_id": "34969",
+   "name": "Ubongo: Duel",
+   "source": "random"
+  },
+  {
+   "game_id": "24800",
+   "name": "Conflict of Heroes: Awakening the Bear! – Russia 1941-42",
+   "source": "random"
+  },
+  {
+   "game_id": "97903",
+   "name": "Terror in Meeple City",
+   "source": "random"
+  },
+  {
+   "game_id": "232918",
+   "name": "Fallout",
+   "source": "random"
+  },
+  {
+   "game_id": "416777",
+   "name": "Coast Watchers",
+   "source": "random"
+  },
+  {
+   "game_id": "1406",
+   "name": "Monopoly",
+   "source": "random"
+  },
+  {
+   "game_id": "13823",
+   "name": "Fairy Tale",
+   "source": "random"
+  },
+  {
+   "game_id": "27588",
+   "name": "Zooloretto",
+   "source": "random"
+  },
+  {
+   "game_id": "1403",
+   "name": "Turn the Tide",
+   "source": "random"
+  },
+  {
+   "game_id": "104006",
+   "name": "Village",
+   "source": "random"
+  },
+  {
+   "game_id": "8989",
+   "name": "Hansa",
+   "source": "random"
+  }
+ ]
+}

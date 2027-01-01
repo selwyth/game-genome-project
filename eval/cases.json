@@ -1,0 +1,757 @@
+[
+ {
+  "id": "c01",
+  "name": "Bang!",
+  "bgg_id": 3955,
+  "pdf": "eval/rulebooks/Bang_rules_ENG.pdf",
+  "pages": 12,
+  "chars": 25612,
+  "tags": [
+   "IPI-H",
+   "short"
+  ],
+  "expected": {
+   "game_format": "IPI-H (Hidden Teams)",
+   "genres": [
+    "Deduction (Signaling)"
+   ],
+   "mechanisms": [
+    "Automatic Hand Refill",
+    "Take-That"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c02",
+  "name": "Dead of Winter: A Crossroads Game",
+  "bgg_id": 150376,
+  "pdf": "eval/rulebooks/rules.pdf",
+  "pages": 20,
+  "chars": 72776,
+  "tags": [
+   "IPI-H",
+   "long"
+  ],
+  "expected": {
+   "game_format": "IPI-H (Hidden Teams)",
+   "genres": [
+    "Character Development",
+    "Contract Fulfillment"
+   ],
+   "mechanisms": [
+    "Encounter",
+    "Deck Seeding"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c03",
+  "name": "Gears of War: The Board Game",
+  "bgg_id": 42776,
+  "pdf": "eval/rulebooks/gears-of-war-the-board-game_Official-Rules.pdf",
+  "pages": 32,
+  "chars": 80967,
+  "tags": [
+   "IIP",
+   "long"
+  ],
+  "expected": {
+   "game_format": "IIP (Cooperative)",
+   "genres": [
+    "Risk Management",
+    "Character Development"
+   ],
+   "mechanisms": [
+    "Encounter",
+    "Multi-Choice Cards",
+    "Cards as Health"
+   ]
+  },
+  "off_taxonomy": [],
+  "rejected": {
+   "genres": [],
+   "mechanisms": [
+    "Cards as Cost"
+   ]
+  },
+  "rejected_note": "You don't pay cards to play another card."
+ },
+ {
+  "id": "c04",
+  "name": "Pandemic: On the Brink",
+  "bgg_id": 40849,
+  "pdf": "eval/rulebooks/On-the-Brink_Rules_Web.pdf",
+  "pages": 8,
+  "chars": 55741,
+  "tags": [
+   "IIP",
+   "long"
+  ],
+  "expected": {
+   "game_format": "IIP (Cooperative)",
+   "genres": [
+    "Melding",
+    "Attrition",
+    "Deduction (Cat/Mouse)"
+   ],
+   "mechanisms": [
+    "Multi-Choice Cards",
+    "Action Points",
+    "Advance Warning"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c05",
+  "name": "Hanabi",
+  "bgg_id": 98778,
+  "pdf": "eval/rulebooks/hanabiRules.pdf",
+  "pages": 2,
+  "chars": 83,
+  "tags": [
+   "IIP-C",
+   "no-text"
+  ],
+  "expected": {
+   "game_format": "IIP-C (Coordinative)",
+   "genres": [
+    "Deduction (Signaling)"
+   ],
+   "mechanisms": [
+    "Binary Choice",
+    "Translation/Interpretation"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c06",
+  "name": "Tichu",
+  "bgg_id": 215,
+  "pdf": "eval/rulebooks/Tichu-Rules.pdf",
+  "pages": 4,
+  "chars": 19334,
+  "tags": [
+   "IPI",
+   "short"
+  ],
+  "expected": {
+   "game_format": "IPI (Teams/Partnerships)",
+   "genres": [
+    "Shedding",
+    "Trick Scoring"
+   ],
+   "mechanisms": [
+    "Climbing",
+    "Betting (Prediction)"
+   ]
+  },
+  "off_taxonomy": [],
+  "rejected": {
+   "genres": [
+    "Risk Management"
+   ],
+   "mechanisms": [
+    "Allocation"
+   ]
+  },
+  "rejected_note": "Risk Management is too broad. Allocation is a different thing from passing cards."
+ },
+ {
+  "id": "c07",
+  "name": "Bughouse Chess",
+  "bgg_id": 14188,
+  "pdf": "eval/rulebooks/bughouse_chess_complete_rules.pdf",
+  "pages": 19,
+  "chars": 29646,
+  "tags": [
+   "IPI",
+   "short"
+  ],
+  "expected": {
+   "game_format": "IPI (Teams/Partnerships)",
+   "genres": [
+    "Capture"
+   ],
+   "mechanisms": [
+    "Spatial Movement (Choice)",
+    "Spatial Placement (No Rotation, Unrestricted)"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c08",
+  "name": "Catch Phrase",
+  "bgg_id": 2582,
+  "pdf": "eval/rulebooks/CatchPhrase(Electronic).pdf",
+  "pages": 2,
+  "chars": 0,
+  "tags": [
+   "IPI",
+   "no-text"
+  ],
+  "expected": {
+   "game_format": "IPI (Teams/Partnerships)",
+   "genres": [
+    "Psychological"
+   ],
+   "mechanisms": [
+    "Guessing",
+    "Creative"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c09",
+  "name": "Cosmic Encounter",
+  "bgg_id": 39463,
+  "pdf": "eval/rulebooks/cosmic-encounter-rulebook.pdf",
+  "pages": 16,
+  "chars": 48418,
+  "tags": [
+   "PPI",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PPI (Shared Victory)",
+   "genres": [
+    "Negotiation (Diplomacy)"
+   ],
+   "mechanisms": [
+    "Deal-Making Phase",
+    "Simultaneous Action Selection",
+    "Call for Support"
+   ]
+  },
+  "off_taxonomy": [
+   "Call for Support"
+  ],
+  "rejected": {
+   "genres": [
+    "Objectives Race",
+    "Area Influence"
+   ],
+   "mechanisms": [
+    "Emergent Alliances",
+    "Take-That"
+   ]
+  },
+  "rejected_note": "A race to 5 colonies is not several milestones. No true board, so not Area Influence. Calling for allies backs one encounter (Call for Support), like A Game of Thrones or Diplomacy, not Emergent Alliances. Take-That is too broad."
+ },
+ {
+  "id": "c10",
+  "name": "Brass: Lancashire",
+  "bgg_id": 28720,
+  "pdf": "eval/rulebooks/Brass-Lancashire-Rulebook.pdf",
+  "pages": 7,
+  "chars": 38667,
+  "tags": [
+   "PII",
+   "short"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Payment Timing",
+    "Network Building",
+    "Collusion"
+   ],
+   "mechanisms": [
+    "Action Points",
+    "Supply and Demand",
+    "Variable Turn Order",
+    "Automatic Hand Refill",
+    "Loans (Money)"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c11",
+  "name": "Can't Stop",
+  "bgg_id": 41,
+  "pdf": "eval/rulebooks/CantStopRules.pdf",
+  "pages": 4,
+  "chars": 6874,
+  "tags": [
+   "PII",
+   "short"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Risk Management",
+    "Objectives Race"
+   ],
+   "mechanisms": [
+    "3 Dice Attempts",
+    "Movement/Action Dice"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c12",
+  "name": "Domaine",
+  "bgg_id": 5737,
+  "pdf": "eval/rulebooks/domaine_rules.pdf",
+  "pages": 4,
+  "chars": 0,
+  "tags": [
+   "PII",
+   "no-text"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Area Enclosure",
+    "Area Influence"
+   ],
+   "mechanisms": [
+    "Spatial Placement (No Rotation, Localized)",
+    "Discard Pool",
+    "Automatic Hand Refill",
+    "Tile Drafting"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c13",
+  "name": "For Sale",
+  "bgg_id": 172,
+  "pdf": "eval/rulebooks/8c-for-sale-rulebook.pdf",
+  "pages": 8,
+  "chars": 6388,
+  "tags": [
+   "PII",
+   "short"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Risk Valuation"
+   ],
+   "mechanisms": [
+    "Open Auction",
+    "Blind Bidding",
+    "Action Choice Timing",
+    "Speculation (VPs)"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c14",
+  "name": "Glory to Rome",
+  "bgg_id": 19857,
+  "pdf": "eval/rulebooks/glory-to-rome.pdf",
+  "pages": 18,
+  "chars": 84703,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Efficiency Engine"
+   ],
+   "mechanisms": [
+    "Cards as Cost",
+    "Lead-Follow"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c15",
+  "name": "Hegemony: Lead Your Class to Victory",
+  "bgg_id": 321608,
+  "pdf": "eval/rulebooks/Hegemony_-_English_Rulebook_v1.2.pdf",
+  "pages": 40,
+  "chars": 162513,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Area Majority",
+    "Efficiency Engine"
+   ],
+   "mechanisms": [
+    "Supply and Demand",
+    "Multi-Choice Cards"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c16",
+  "name": "Here I Stand (500th Anniversary Edition)",
+  "bgg_id": 242722,
+  "pdf": "eval/rulebooks/HIS_RULES_2023-Final.pdf",
+  "pages": 44,
+  "chars": 239253,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Territorial Conquest"
+   ],
+   "mechanisms": [
+    "Multi-Choice Cards",
+    "Action Points",
+    "Deal-Making Phase",
+    "Emergent Alliances"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c17",
+  "name": "Imperial 2030",
+  "bgg_id": 54138,
+  "pdf": "eval/rulebooks/Imperial-2030-Rules.pdf",
+  "pages": 16,
+  "chars": 42146,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Collusion",
+    "Territorial Conquest"
+   ],
+   "mechanisms": [
+    "Action Choice Cycling",
+    "Activation Points",
+    "Spatial Movement (Single)",
+    "Speculation (VPs)"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c18",
+  "name": "King of Tokyo",
+  "bgg_id": 70323,
+  "pdf": "eval/rulebooks/KOT-Godzilla_Rulebook_EN_Light.pdf",
+  "pages": 8,
+  "chars": 13959,
+  "tags": [
+   "PII",
+   "short"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Character Development",
+    "Risk Management"
+   ],
+   "mechanisms": [
+    "3 Dice Attempts"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c19",
+  "name": "Quartermaster General: East Front",
+  "bgg_id": 379706,
+  "pdf": "eval/rulebooks/ARTG024-QuartermasterGeneral-EastFront-Rulebook-EN-v10.1-web.pdf",
+  "pages": 24,
+  "chars": 43093,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Tactical War"
+   ],
+   "mechanisms": [
+    "Multi-Choice Cards",
+    "Automatic Hand Refill",
+    "Supply"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c20",
+  "name": "Quartermaster General: South Front",
+  "bgg_id": 426868,
+  "pdf": "eval/rulebooks/ARTG026-QuartermasterGeneral-SouthFront-Rulebook-EN-web.pdf",
+  "pages": 28,
+  "chars": 62023,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Tactical War"
+   ],
+   "mechanisms": [
+    "Multi-Choice Cards",
+    "Automatic Hand Refill",
+    "Supply"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c21",
+  "name": "Revolution: The Dutch Revolt 1568-1648",
+  "bgg_id": 9215,
+  "pdf": "eval/rulebooks/Revolution_-_Rules_US_14507.pdf",
+  "pages": 17,
+  "chars": 61726,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Negotiation (Diplomacy)",
+    "Area Majority"
+   ],
+   "mechanisms": [
+    "Spatial Placement (No Rotation, Localized)",
+    "Variable Turn Order",
+    "Upkeep"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c22",
+  "name": "Small World",
+  "bgg_id": 40692,
+  "pdf": "eval/rulebooks/7901-SW-rules-EN-2018_lowres.pdf",
+  "pages": 7,
+  "chars": 34122,
+  "tags": [
+   "PII",
+   "short"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Territorial Conquest"
+   ],
+   "mechanisms": [
+    "Supply Track",
+    "Binary Choice",
+    "Tile Drafting",
+    "Placement Points"
+   ]
+  },
+  "off_taxonomy": [],
+  "rejected": {
+   "genres": [],
+   "mechanisms": [
+    "Take-That"
+   ]
+  },
+  "rejected_note": "Take-That is too broad."
+ },
+ {
+  "id": "c23",
+  "name": "StarCraft: The Board Game",
+  "bgg_id": 22827,
+  "pdf": "eval/rulebooks/StarCraft_rules.pdf",
+  "pages": 48,
+  "chars": 164360,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Territorial Conquest"
+   ],
+   "mechanisms": [
+    "Deck Management",
+    "Simultaneous Orders",
+    "Lane Battler",
+    "Waypoint Movement"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c24",
+  "name": "Star Wars: Rebellion",
+  "bgg_id": 187645,
+  "pdf": "eval/rulebooks/Rebellion - Learn to Play.pdf",
+  "pages": 20,
+  "chars": 60979,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Territorial Conquest",
+    "Deduction (Elimination)",
+    "Contract Fulfillment"
+   ],
+   "mechanisms": [
+    "Simultaneous Orders",
+    "Waypoint Movement"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c25",
+  "name": "Through the Desert",
+  "bgg_id": 503,
+  "pdf": "eval/rulebooks/TtD_rulebook_v10.pdf",
+  "pages": 4,
+  "chars": 7835,
+  "tags": [
+   "PII",
+   "short"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Network Building",
+    "Area Enclosure",
+    "Connection"
+   ],
+   "mechanisms": [
+    "Spatial Placement (No Rotation, Localized)"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c26",
+  "name": "Virgin Queen",
+  "bgg_id": 41066,
+  "pdf": "eval/rulebooks/Virgin Queen.pdf",
+  "pages": 44,
+  "chars": 250048,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Territorial Conquest"
+   ],
+   "mechanisms": [
+    "Multi-Choice Cards",
+    "Action Points",
+    "Deal-Making Phase",
+    "Emergent Alliances"
+   ]
+  },
+  "off_taxonomy": [],
+  "rejected": {
+   "genres": [
+    "Area Influence"
+   ],
+   "mechanisms": [
+    "Developmental Action",
+    "Take-That"
+   ]
+  },
+  "rejected_note": "Territorial Conquest and Area Influence shouldn't mix. Action Points already covers Developmental Action. Take-That is too broad."
+ },
+ {
+  "id": "c27",
+  "name": "Votes for Women",
+  "bgg_id": 311900,
+  "pdf": "eval/rulebooks/22021_VfW_Rules_book_low_res.pdf",
+  "pages": 12,
+  "chars": 43485,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Territorial Conquest",
+    "Payment Timing"
+   ],
+   "mechanisms": [
+    "Multi-Choice Cards",
+    "Spatial Placement (No Rotation, Localized)"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c28",
+  "name": "Weimar: The Fight for Democracy",
+  "bgg_id": 265537,
+  "pdf": "eval/rulebooks/Weimar_The_Fight_for_Democracy.Rules Part 2.en (1).pdf",
+  "pages": 27,
+  "chars": 89436,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Area Majority"
+   ],
+   "mechanisms": [
+    "Multi-Choice Cards",
+    "Action Points"
+   ]
+  },
+  "off_taxonomy": []
+ },
+ {
+  "id": "c29",
+  "name": "World Order",
+  "bgg_id": 403150,
+  "pdf": "eval/rulebooks/World_Order_-_Rulebook_v1.0.pdf",
+  "pages": 24,
+  "chars": 55600,
+  "tags": [
+   "PII",
+   "long"
+  ],
+  "expected": {
+   "game_format": "PII (Competitive)",
+   "genres": [
+    "Area Majority",
+    "Efficiency Engine"
+   ],
+   "mechanisms": [
+    "Deck Management",
+    "Multi-Choice Cards",
+    "Tile Drafting",
+    "Variable Turn Order"
+   ]
+  },
+  "off_taxonomy": []
+ }
+]

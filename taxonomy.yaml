@@ -68,7 +68,7 @@ genres:
         There are public objectives that players have to achieve to win the
         game or score a lot of points. Fulfilling a public objective does
         not preclude the other players from also achieving it (unlike
-        Objectives Race)
+        Objectives Race). Do not apply this to Cooperative games.
     - name: Area Enclosure
       description: >
         Surround off areas; you own or score VPs for all areas you enclose.
@@ -76,7 +76,7 @@ genres:
       description: >
         Control individual areas/regions (by leaving 1 unit or placing a
         control token). No resource-management system for introducing new
-        units based on area control.
+        units based on area control (if so, it is Territorial Conquest instead).
     - name: Connection
       description: Connect two fixed points with a line.
     - name: Network Building
@@ -112,7 +112,8 @@ genres:
       description: >
         The main non-incidental player interaction is taking on more/less
         risk based on standing. The winner usually took the most risk without
-        getting burnt. Risk is driven from mechanisms and random events.
+        getting burnt. Risk is driven from mechanisms and random events. Applies 
+        only when taking risk relative to your standing is the main interaction.
     - name: Risk Valuation
       description: >
         The main non-incidental player interaction is taking on more/less
@@ -146,7 +147,9 @@ genres:
         Have the most (or 2nd/3rd/etc.) pieces in multiple arenas of
         competition to score VPs.
     - name: Objectives Race
-      description: Be 1st (or 2nd/3rd/etc.) in accomplishing multiple objectives.
+      description: >
+        Be 1st (or 2nd/3rd/etc.) in accomplishing several different objectives or milestones. 
+        Not a race to a VP or count total.
     - name: Route Optimization
       description: >
         Plan and execute an efficient route or path through a network or map
@@ -259,7 +262,9 @@ mechanisms:
     - name: Cards as Cost
       description: >
         Cards can either be played for its effect or discarded to pay the
-        cost to play other cards
+        cost to play other cards. Do not include discarding a card to use
+        its ability. Once again, to play a card, one must discard other cards
+        to pay for it.
     - name: Cards as Health
       description: >
         Cards represent the player's health, and they lose if they lose all
@@ -297,7 +302,7 @@ mechanisms:
       description: >
         Take an action with little/no effect on the spatial board that does
         not remove or alter opponents' options. Primarily helps yourself;
-        only affects others indirectly.
+        only affects others indirectly. Do not tag if Action Points is already tagged.
     - name: Action Points
       description: >
         Take 2 or more consecutive actions per turn, with a similar set of
@@ -387,7 +392,9 @@ mechanisms:
     - name: Allocation
       description: >
         Look at a set of cards (all at once or sequentially) and distribute
-        them among different piles. Opponents often may then choose a pile.
+        them among different piles. Opponents often may then choose a pile. 
+        Does not include passing cards to other players (e.g. trick takers, 
+        climbers)
     - name: Attribute Matching (Cards)
       description: >
         Play a card that matches a card on the table by preset criteria
@@ -512,7 +519,8 @@ mechanisms:
     - name: Take-That
       description: >
         Cards or actions that directly and negatively target another player's
-        position, resources, or pieces.
+        position, resources, or pieces. PROVISIONAL: do not apply this to any 
+        games unless there is no other mechanism that fits.
     - name: Challenge
       description: >
         A player may challenge another's claim or action; the challenged
@@ -534,4 +542,5 @@ mechanisms:
     - name: Emergent Alliances
       description: >
         Players may be allied on teams at certain points of the game and cannot
-        openly attack each other.
+        openly attack each other. Asking others to back a single battle is Call 
+        for Support (e.g. A Game of Thrones or Diplomacy).
